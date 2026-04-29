@@ -105,7 +105,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>D:\quantum\CQL_Database__Engine\external\imgui\backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\Core;$(ProjectDir)src\Storage;$(ProjectDir)src\Parser;$(ProjectDir)src\Query;$(ProjectDir)src\Diagnostics;D:\quantum\CQL_Database__Engine\external\imgui\backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -135,6 +135,7 @@
     <Text Include="CQL.txt" />
   </ItemGroup>
   <ItemGroup>
+    <None Include=".gitignore" />
     <None Include="AND_OR_WHERE_COMPLETE.md" />
     <None Include="BTREE_IMPLEMENTATION.md" />
     <None Include="BTREE_TESTS.sql" />
@@ -161,6 +162,10 @@
     <None Include="OPTION_A_COMPLETE.md" />
     <None Include="PHASE2_ALTER_TABLE_COMPLETE.md" />
     <None Include="PHASE2_BTREE_INTEGRATION_TEST.sql" />
+    <None Include="PHASE3_FINAL_STATUS.md" />
+    <None Include="PHASE3_IMPLEMENTATION.md" />
+    <None Include="PHASE3_UPDATE_DELETE_TEST.sql" />
+    <None Include="README.md" />
     <None Include="README_STUBS.md" />
     <None Include="RIGHT_JOIN_CORRECTION.md" />
     <None Include="RIGHT_JOIN_DOCUMENTATION.md" />
@@ -181,35 +186,39 @@
     <ClCompile Include="Database.cpp" />
     <ClCompile Include="DiagnosticDumper.cpp" />
     <ClCompile Include="FileManager.cpp" />
-    <ClCompile Include="imgui_impl_dx11.cpp" />
-    <ClCompile Include="imgui_impl_win32.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="PageManager.cpp" />
-    <ClCompile Include="QCSQLService.cpp" />
-    <ClCompile Include="QueryExecutor.cpp" />
-    <ClCompile Include="RowSerializer.cpp" />
-    <ClCompile Include="SQLParser.cpp" />
-    <ClCompile Include="Table.cpp" />
-    <ClCompile Include="WhereClauseEvaluator.cpp" />
+    <ClCompile Include="src\UI\imgui_impl_dx11.cpp" />
+    <ClCompile Include="src\UI\imgui_impl_win32.cpp" />
+    <ClCompile Include="src\UI\main.cpp" />
+    <ClCompile Include="src\Storage\PageManager.cpp" />
+    <ClCompile Include="src\Services\QCSQLService.cpp" />
+    <ClCompile Include="src\Query\QueryExecutor.cpp" />
+    <ClCompile Include="src\Storage\RowSerializer.cpp" />
+    <ClCompile Include="src\Parser\SQLParser.cpp" />
+    <ClCompile Include="src\Core\Table.cpp" />
+    <ClCompile Include="src\Query\WhereClauseEvaluator.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BTree.h" />
-    <ClInclude Include="CitadelPAL.h" />
-    <ClInclude Include="Database.h" />
-    <ClInclude Include="DiagnosticDumper.h" />
-    <ClInclude Include="FileHeader.h" />
-    <ClInclude Include="FileManager.h" />
-    <ClInclude Include="IndexPage.h" />
-    <ClInclude Include="PageManager.h" />
-    <ClInclude Include="QCSQLService.h" />
-    <ClInclude Include="QCSQLServiceProtocol.h" />
-    <ClInclude Include="QueryExecutor.h" />
-    <ClInclude Include="RowSerializer.h" />
-    <ClInclude Include="SQLParser.h" />
-    <ClInclude Include="Table.h" />
-    <ClInclude Include="WhereClauseEvaluator.h" />
+    <ClInclude Include="src\Storage\BTree.h" />
+    <ClInclude Include="src\Services\CitadelPAL.h" />
+    <ClInclude Include="src\Core\Database.h" />
+    <ClInclude Include="src\Diagnostics\DiagnosticDumper.h" />
+    <ClInclude Include="src\Core\FileHeader.h" />
+    <ClInclude Include="src\Core\FileManager.h" />
+    <ClInclude Include="src\Storage\IndexPage.h" />
+    <ClInclude Include="src\Storage\PageManager.h" />
+    <ClInclude Include="src\Services\QCSQLService.h" />
+    <ClInclude Include="src\Services\QCSQLServiceProtocol.h" />
+    <ClInclude Include="src\Query\QueryExecutor.h" />
+    <ClInclude Include="src\Storage\RowSerializer.h" />
+    <ClInclude Include="src\Parser\SQLParser.h" />
+    <ClInclude Include="src\Core\Table.h" />
+    <ClInclude Include="src\Query\WhereClauseEvaluator.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>
+
+
+
+

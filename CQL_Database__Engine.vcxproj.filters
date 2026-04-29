@@ -60,6 +60,11 @@
     <None Include="BTREE_IMPLEMENTATION.md" />
     <None Include="INDEX_IMPLEMENTATION_STATUS.md" />
     <None Include="PHASE2_BTREE_INTEGRATION_TEST.sql" />
+    <None Include="PHASE3_UPDATE_DELETE_TEST.sql" />
+    <None Include="PHASE3_IMPLEMENTATION.md" />
+    <None Include=".gitignore" />
+    <None Include="README.md" />
+    <None Include="PHASE3_FINAL_STATUS.md" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
