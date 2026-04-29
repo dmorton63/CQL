@@ -1,0 +1,403 @@
+CQL Database Query Results
+Database: D:\CQL_DATA\Citadel.cql
+Generated: Apr 16 2026 08:40:44
+========================================
+
+Query #1:
+-- Verify data
+SELECT * FROM Users
+
+Result:
+10 row(s) selected from 'Users':
+
+Id          FirstName   LastName    Age         Email       
+------------------------------------------------------------
+1           Alice       Anderson    28          alice.a@email.com
+2           Bob         Brown       35          bob.b@email.com
+3           Charlie     Clark       22          charlie.c@email.com
+4           Diana       Davis       31          diana.d@email.com
+5           Eve         Evans       27          eve.e@email.com
+6           Frank       Foster      42          frank.f@email.com
+7           Grace       Garcia      19          grace.g@email.com
+8           Henry       Harris      38          henry.h@email.com
+9           Iris        Irving      25          iris.i@email.com
+10          Jack        Johnson     33          jack.j@email.com
+
+----------------------------------------
+
+Query #2:
+SELECT * FROM Orders
+
+Result:
+8 row(s) selected from 'Orders':
+
+Id          UserId      Product     Amount      
+------------------------------------------------
+1           1           Widget      9.99        
+2           1           Gadget      19.99       
+3           2           Tool        14.99       
+4           2           Device      29.99       
+5           3           Component   7.50        
+6           5           Module      45.00       
+7           10          System      199.99      
+8           10          Platform    299.99      
+
+----------------------------------------
+
+Query #3:
+-- ========================================
+-- SECTION 2: BASIC INNER JOIN TESTS
+-- ========================================
+
+-- Test 1: Basic INNER JOIN (all columns)
+SELECT * FROM Users INNER JOIN Orders ON Users.Id = Orders.UserId
+
+Result:
+8 row(s) selected from JOIN:
+
+Users.Id    Users.FirstName  Users.LastName  Users.Age   Users.Email  Orders.Id   Orders.UserId  Orders.Product  Orders.Amount  
+--------------------------------------------------------------------------------------------------------------------------------
+1           Alice            Anderson        28          alice.a@email.com1           1              Widget          9.99           
+1           Alice            Anderson        28          alice.a@email.com2           1              Gadget          19.99          
+2           Bob              Brown           35          bob.b@email.com3           2              Tool            14.99          
+2           Bob              Brown           35          bob.b@email.com4           2              Device          29.99          
+3           Charlie          Clark           22          charlie.c@email.com5           3              Component       7.50           
+5           Eve              Evans           27          eve.e@email.com6           5              Module          45.00          
+10          Jack             Johnson         33          jack.j@email.com7           10             System          199.99         
+10          Jack             Johnson         33          jack.j@email.com8           10             Platform        299.99         
+
+----------------------------------------
+
+Query #4:
+-- Test 2: INNER JOIN with specific columns
+SELECT Users.FirstName, Users.LastName, Orders.Product, Orders.Amount
+FROM Users INNER JOIN Orders ON Users.Id = Orders.UserId
+
+Result:
+8 row(s) selected from JOIN:
+
+Users.FirstName  Users.LastName  Orders.Product  Orders.Amount  
+----------------------------------------------------------------
+Alice            Anderson        Widget          9.99           
+Alice            Anderson        Gadget          19.99          
+Bob              Brown           Tool            14.99          
+Bob              Brown           Device          29.99          
+Charlie          Clark           Component       7.50           
+Eve              Evans           Module          45.00          
+Jack             Johnson         System          199.99         
+Jack             Johnson         Platform        299.99         
+
+----------------------------------------
+
+Query #5:
+-- Test 3: Simple JOIN syntax (defaults to INNER)
+SELECT Users.FirstName, Orders.Product
+FROM Users JOIN Orders ON Users.Id = Orders.UserId
+
+Result:
+8 row(s) selected from JOIN:
+
+Users.FirstName  Orders.Product  
+---------------------------------
+Alice            Widget          
+Alice            Gadget          
+Bob              Tool            
+Bob              Device          
+Charlie          Component       
+Eve              Module          
+Jack             System          
+Jack             Platform        
+
+----------------------------------------
+
+Query #6:
+-- ========================================
+-- SECTION 3: INNER JOIN WITH FILTERS
+-- ========================================
+
+-- Test 4: INNER JOIN with WHERE clause
+SELECT Users.FirstName, Orders.Product, Orders.Amount
+FROM Users INNER JOIN Orders ON Users.Id = Orders.UserId
+WHERE Orders.Amount > 20
+
+Result:
+4 row(s) selected from JOIN:
+
+Users.FirstName  Orders.Product  Orders.Amount  
+------------------------------------------------
+Bob              Device          29.99          
+Eve              Module          45.00          
+Jack             System          199.99         
+Jack             Platform        299.99         
+
+----------------------------------------
+
+Query #7:
+-- Test 5: INNER JOIN with ORDER BY
+SELECT Users.FirstName, Orders.Product, Orders.Amount
+FROM Users INNER JOIN Orders ON Users.Id = Orders.UserId
+ORDER BY Orders.Amount DESC
+
+Result:
+8 row(s) selected from JOIN:
+
+Users.FirstName  Orders.Product  Orders.Amount  
+------------------------------------------------
+Jack             Platform        299.99         
+Jack             System          199.99         
+Eve              Module          45.00          
+Bob              Device          29.99          
+Alice            Gadget          19.99          
+Bob              Tool            14.99          
+Alice            Widget          9.99           
+Charlie          Component       7.50           
+
+----------------------------------------
+
+Query #8:
+-- Test 6: INNER JOIN with LIMIT
+SELECT Users.FirstName, Orders.Product, Orders.Amount
+FROM Users INNER JOIN Orders ON Users.Id = Orders.UserId
+ORDER BY Orders.Amount DESC
+LIMIT 5
+
+Result:
+5 row(s) selected from JOIN:
+
+Users.FirstName  Orders.Product  Orders.Amount  
+------------------------------------------------
+Jack             Platform        299.99         
+Jack             System          199.99         
+Eve              Module          45.00          
+Bob              Device          29.99          
+Alice            Gadget          19.99          
+
+----------------------------------------
+
+Query #9:
+-- ========================================
+-- SECTION 4: LEFT JOIN TESTS
+-- ========================================
+
+-- Test 7: Basic LEFT JOIN (shows all users, NULL for users without orders)
+SELECT Users.FirstName, Users.LastName, Orders.Product, Orders.Amount
+FROM Users LEFT JOIN Orders ON Users.Id = Orders.UserId
+
+Result:
+13 row(s) selected from JOIN:
+
+Users.FirstName  Users.LastName  Orders.Product  Orders.Amount  
+----------------------------------------------------------------
+Alice            Anderson        Widget          9.99           
+Alice            Anderson        Gadget          19.99          
+Bob              Brown           Tool            14.99          
+Bob              Brown           Device          29.99          
+Charlie          Clark           Component       7.50           
+Diana            Davis           NULL            NULL           
+Eve              Evans           Module          45.00          
+Frank            Foster          NULL            NULL           
+Grace            Garcia          NULL            NULL           
+Henry            Harris          NULL            NULL           
+Iris             Irving          NULL            NULL           
+Jack             Johnson         System          199.99         
+Jack             Johnson         Platform        299.99         
+
+----------------------------------------
+
+Query #10:
+-- Test 8: LEFT JOIN with ORDER BY user name
+SELECT Users.FirstName, Users.LastName, Orders.Product, Orders.Amount
+FROM Users LEFT JOIN Orders ON Users.Id = Orders.UserId
+ORDER BY Users.LastName ASC
+
+Result:
+13 row(s) selected from JOIN:
+
+Users.FirstName  Users.LastName  Orders.Product  Orders.Amount  
+----------------------------------------------------------------
+Alice            Anderson        Widget          9.99           
+Alice            Anderson        Gadget          19.99          
+Bob              Brown           Tool            14.99          
+Bob              Brown           Device          29.99          
+Charlie          Clark           Component       7.50           
+Diana            Davis           NULL            NULL           
+Eve              Evans           Module          45.00          
+Frank            Foster          NULL            NULL           
+Grace            Garcia          NULL            NULL           
+Henry            Harris          NULL            NULL           
+Iris             Irving          NULL            NULL           
+Jack             Johnson         System          199.99         
+Jack             Johnson         Platform        299.99         
+
+----------------------------------------
+
+Query #11:
+-- ========================================
+-- SECTION 5: TABLE ALIASES
+-- ========================================
+
+-- Test 9: INNER JOIN with aliases
+SELECT u.FirstName, u.LastName, o.Product, o.Amount
+FROM Users AS u INNER JOIN Orders AS o ON u.Id = o.UserId
+
+Result:
+8 row(s) selected from JOIN:
+
+u.FirstName  u.LastName  o.Product   o.Amount    
+-------------------------------------------------
+Alice        Anderson    Widget      9.99        
+Alice        Anderson    Gadget      19.99       
+Bob          Brown       Tool        14.99       
+Bob          Brown       Device      29.99       
+Charlie      Clark       Component   7.50        
+Eve          Evans       Module      45.00       
+Jack         Johnson     System      199.99      
+Jack         Johnson     Platform    299.99      
+
+----------------------------------------
+
+Query #12:
+-- Test 10: LEFT JOIN with aliases and WHERE
+SELECT u.FirstName, u.Age, o.Product, o.Amount
+FROM Users AS u LEFT JOIN Orders AS o ON u.Id = o.UserId
+WHERE u.Age > 25
+
+Result:
+10 row(s) selected from JOIN:
+
+u.FirstName  u.Age       o.Product   o.Amount    
+-------------------------------------------------
+Alice        28          Widget      9.99        
+Alice        28          Gadget      19.99       
+Bob          35          Tool        14.99       
+Bob          35          Device      29.99       
+Diana        31          NULL        NULL        
+Eve          27          Module      45.00       
+Frank        42          NULL        NULL        
+Henry        38          NULL        NULL        
+Jack         33          System      199.99      
+Jack         33          Platform    299.99      
+
+----------------------------------------
+
+Query #13:
+-- Test 11: Aliases with WHERE, ORDER BY, and LIMIT
+SELECT u.FirstName, u.Email, o.Product, o.Amount
+FROM Users AS u INNER JOIN Orders AS o ON u.Id = o.UserId
+WHERE o.Amount > 15
+ORDER BY o.Amount DESC
+LIMIT 10
+
+Result:
+5 row(s) selected from JOIN:
+
+u.FirstName  u.Email     o.Product   o.Amount    
+-------------------------------------------------
+Jack         jack.j@email.comPlatform    299.99      
+Jack         jack.j@email.comSystem      199.99      
+Eve          eve.e@email.comModule      45.00       
+Bob          bob.b@email.comDevice      29.99       
+Alice        alice.a@email.comGadget      19.99       
+
+----------------------------------------
+
+Query #14:
+-- ========================================
+-- SECTION 6: PAGINATION
+-- ========================================
+
+-- Test 12: JOIN with OFFSET for pagination
+SELECT Users.FirstName, Orders.Product, Orders.Amount
+FROM Users INNER JOIN Orders ON Users.Id = Orders.UserId
+ORDER BY Orders.Amount ASC
+LIMIT 3 OFFSET 2
+
+Result:
+3 row(s) selected from JOIN:
+
+Users.FirstName  Orders.Product  Orders.Amount  
+------------------------------------------------
+Bob              Tool            14.99          
+Alice            Gadget          19.99          
+Bob              Device          29.99          
+
+----------------------------------------
+
+Query #15:
+-- ========================================
+-- SECTION 7: COMPLEX QUERIES
+-- ========================================
+
+-- Test 13: Multiple conditions and features
+SELECT u.FirstName, u.LastName, u.Age, o.Product, o.Amount
+FROM Users AS u INNER JOIN Orders AS o ON u.Id = o.UserId
+WHERE u.Age < 30 AND o.Amount > 10
+ORDER BY o.Amount DESC
+LIMIT 5
+
+Result:
+2 row(s) selected from JOIN:
+
+u.FirstName  u.LastName  u.Age       o.Product   o.Amount    
+-------------------------------------------------------------
+Eve          Evans       27          Module      45.00       
+Alice        Anderson    28          Gadget      19.99       
+
+----------------------------------------
+
+Query #16:
+-- ========================================
+-- SECTION 8: EDGE CASES
+-- ========================================
+
+-- Test 14: User with multiple orders (Alice, Bob, Jack)
+SELECT u.FirstName, o.Product, o.Amount
+FROM Users AS u INNER JOIN Orders AS o ON u.Id = o.UserId
+WHERE u.Id = 1
+
+Result:
+2 row(s) selected from JOIN:
+
+u.FirstName  o.Product   o.Amount    
+-------------------------------------
+Alice        Widget      9.99        
+Alice        Gadget      19.99       
+
+----------------------------------------
+
+Query #17:
+-- Test 15: LEFT JOIN showing users WITHOUT orders
+SELECT u.FirstName, u.LastName, o.Product
+FROM Users AS u LEFT JOIN Orders AS o ON u.Id = o.UserId
+ORDER BY u.Id
+
+Result:
+13 row(s) selected from JOIN:
+
+u.FirstName  u.LastName  o.Product   
+-------------------------------------
+Alice        Anderson    Widget      
+Alice        Anderson    Gadget      
+Bob          Brown       Tool        
+Bob          Brown       Device      
+Charlie      Clark       Component   
+Diana        Davis       NULL        
+Eve          Evans       Module      
+Frank        Foster      NULL        
+Grace        Garcia      NULL        
+Henry        Harris      NULL        
+Iris         Irving      NULL        
+Jack         Johnson     System      
+Jack         Johnson     Platform    
+
+----------------------------------------
+
+Query #18:
+-- ========================================
+-- END OF TESTS
+-- ========================================
+
+Result:
+
+----------------------------------------
+

@@ -1,0 +1,30 @@
+# Visual Studio build artifacts
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.db
+*.opendb
+*.VC.db
+*.ipch
+
+# Build outputs
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.log
+
+# Database files (optional - uncomment if you want to exclude test databases)
+# *.cql
+# *.db
+
+# Temporary files
+*.tmp
+*.temp

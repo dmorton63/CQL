@@ -1,0 +1,19 @@
+5 row(s) selected from 'Departments':
+
+DeptId      DeptName    Location    
+------------------------------------
+1           Engineering Building A  
+2           Sales       Building B  
+3           Marketing   Building C  
+4           HR          Building D  
+5           Finance     Building E  
+
+
+4 row(s) selected from 'Employees':
+
+EmpId       Name        	DeptId      Salary      
+------------------------------------------------
+101         Alice Anderson	1           75000.00    
+102         Bob Brown   	1           80000.00    
+103         Charlie Clark	2           65000.00    
+104         Diana Davis 	3           70000.00    
